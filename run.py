@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import argparse
 import os
-import subprocess
+import subprocess  # nosec B404 - bootstrap local cria .venv e roda o alvo
 import sys
 from pathlib import Path
 
@@ -57,7 +57,7 @@ def _ensure_venv(verbose: bool = False) -> Path:
 
     if verbose:
         print(f"[setup] criando venv em {VENV_DIR}/ ...")
-    subprocess.check_call([sys.executable, "-m", "venv", str(VENV_DIR)])
+    subprocess.check_call([sys.executable, "-m", "venv", str(VENV_DIR)])  # nosec B603 - args fixos
     return VENV_DIR
 
 
@@ -80,7 +80,7 @@ def _install_requirements(py: Path, verbose: bool = False) -> None:
         print(f"[setup] instalando dependências de {REQUIREMENTS} ...")
 
     cmd = [str(py), "-m", "pip", "install", "-q", "-r", str(REQUIREMENTS)]
-    subprocess.check_call(cmd)
+    subprocess.check_call(cmd)  # nosec B603 - args fixos do bootstrap
 
 
 def _run_target(py: Path) -> None:
@@ -97,7 +97,7 @@ def _run_target(py: Path) -> None:
         raise FileNotFoundError(f"{TARGET_SCRIPT} não encontrado no diretório atual")
 
     print(f"[run] executando {TARGET_SCRIPT} ...\n")
-    subprocess.check_call([str(py), str(TARGET_SCRIPT)])
+    subprocess.check_call([str(py), str(TARGET_SCRIPT)])  # nosec B603 - args fixos
 
 
 def main() -> None:

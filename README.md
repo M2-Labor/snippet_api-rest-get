@@ -1,5 +1,7 @@
 # api-rest-get
 
+[![CI](https://github.com/M2-Labor/snippet_api-rest-get/actions/workflows/ci.yml/badge.svg)](https://github.com/M2-Labor/snippet_api-rest-get/actions/workflows/ci.yml)
+
 Demonstra consumo de API REST com tratamento de erro (timeout, HTTP, rede).
 
 ## Como rodar
