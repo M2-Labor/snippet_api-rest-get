@@ -1,6 +1,5 @@
 """Consumo de API REST com tratamento de erro (timeout, HTTP, rede)."""
 
-from typing import Optional
 import requests
 
 BASE_URL = "https://jsonplaceholder.typicode.com"
@@ -13,12 +12,13 @@ def buscar_usuario(user_id: int) -> dict:
     return resp.json()
 
 
-def buscar_usuario_seguro(user_id: int) -> Optional[dict]:
+def buscar_usuario_seguro(user_id: int) -> dict | None:
     """Wrapper que captura erros e retorna None em falha. Não levanta exceção."""
     try:
         return buscar_usuario(user_id)
     except requests.HTTPError as e:
-        print(f"[ERRO HTTP] {e.response.status_code} para user_id={user_id}")
+        status = e.response.status_code if e.response is not None else "?"
+        print(f"[ERRO HTTP] {status} para user_id={user_id}")
     except requests.Timeout:
         print(f"[TIMEOUT] user_id={user_id}")
     except requests.RequestException as e:
