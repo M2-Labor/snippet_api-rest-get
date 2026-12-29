@@ -1,4 +1,4 @@
-name: CI
+name: CI 01/09 - api-rest-get
 
 on:
   push:
